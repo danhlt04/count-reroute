@@ -4,7 +4,7 @@
 
 ![Xe được đóng khung, gắn ID, và vạch đếm](docs/demo.jpg)
 
-Ảnh cắt từ "Motorway A40 - on bridge above the traffic" của Kathinka Engels (CC BY 3.0, Wikimedia Commons), đã vẽ thêm khung và vạch. Trong ảnh có một lỗi thật: biển chỉ đường bên phải bị nhận là xe buýt.
+Ảnh cắt từ "Motorway A40 - on bridge above the traffic" của Kathinka Engels (CC BY 3.0, Wikimedia Commons), đã vẽ thêm khung và vạch ([giấy phép](https://creativecommons.org/licenses/by/3.0/)). Trong ảnh có một lỗi thật: biển chỉ đường bên phải bị nhận là xe buýt.
 
 ## Cài và chạy (Python 3.14, GPU NVIDIA)
 
@@ -20,8 +20,8 @@ Mở http://localhost:8501, tải video ở cột bên trái, bấm **Xử lý v
 
 Kiểm trên trình duyệt thật (cần Microsoft Edge, `pip install -r requirements-dev.txt`, video `videos/a40.webm` đã xử lý và bản đồ đã tải): `.venv/Scripts/python.exe tests/e2e.py`.
 
-## Chạy bằng Docker (CPU, chưa build thử)
-Cần Docker Desktop. Máy không cần cài Python hay GPU.
+## Chạy bằng Docker (CPU)
+Cần Docker Desktop. Máy không cần cài Python hay GPU. Image được build và chạy thử tự động trong CI.
 
 ```
 docker compose up -d --build     # lần đầu lâu: tải thư viện, model và bản đồ
@@ -129,3 +129,8 @@ Chấm theo cùng một tiêu chí: **vắng** là đường thoáng, ít xe; **
 
 ## Giấy phép
 Mã nguồn phát hành theo AGPL-3.0 (`LICENSE`) vì dùng Ultralytics. Video thử không nằm trong repo: "Motorway A40 - on bridge above the traffic", Kathinka Engels, CC BY 3.0 (Wikimedia Commons).
+
+Dữ liệu train và test model (không nằm trong repo, đã gộp và đổi mã lớp bằng `src/merge_data.py`):
+- [vehicle-vietnam-cantho](https://universe.roboflow.com/vehicle/vehicle-vietnam-cantho-2gxc8) (Roboflow Universe), CC BY 4.0.
+- [vietnamese-vehicle](https://universe.roboflow.com/car-classification/vietnamese-vehicle) (Roboflow Universe), CC BY 4.0; chỉ dùng một phần ảnh.
+- [vietnamese-vehicles-dataset](https://www.kaggle.com/datasets/duongtran1909/vietnamese-vehicles-dataset) (Kaggle), chỉ dùng ảnh camera TP.HCM. Chưa rõ giấy phép, nên model train ra không được phát hành.
