@@ -130,7 +130,7 @@ Chấm theo cùng một tiêu chí: **vắng** là đường thoáng, ít xe; **
 ## Giấy phép
 Mã nguồn phát hành theo AGPL-3.0 (`LICENSE`) vì dùng Ultralytics. Video thử không nằm trong repo: "Motorway A40 - on bridge above the traffic", Kathinka Engels, CC BY 3.0 (Wikimedia Commons).
 
-Dữ liệu train và test model (không nằm trong repo, đã gộp và đổi mã lớp bằng `src/merge_data.py`):
+Dữ liệu train và test model (không nằm trong repo, đã gộp và đổi mã lớp bằng `src/merge_data.py`; giấy phép [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) áp dụng cho các bộ ghi CC BY 4.0):
 - [vehicle-vietnam-cantho](https://universe.roboflow.com/vehicle/vehicle-vietnam-cantho-2gxc8) (Roboflow Universe), CC BY 4.0.
 - [vietnamese-vehicle](https://universe.roboflow.com/car-classification/vietnamese-vehicle) (Roboflow Universe), CC BY 4.0; chỉ dùng một phần ảnh.
 - [vietnamese-vehicles-dataset](https://www.kaggle.com/datasets/duongtran1909/vietnamese-vehicles-dataset) (Kaggle), chỉ dùng ảnh camera TP.HCM. Chưa rõ giấy phép, nên model train ra không được phát hành.
