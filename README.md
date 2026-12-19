@@ -55,13 +55,13 @@ Chưa có đăng nhập nên chỉ nghe trên máy chạy nó. Chạy đúng m�
 Cột trái → **Nguồn hình: Camera trực tiếp**. Nguồn `0` là webcam; điện thoại thì cài app camera IP, cùng mạng Wi-Fi, dán địa chỉ luồng hình vào ô **Nguồn camera**. Bật **Bật camera**: xem xe được đóng khung, số xe, tốc độ, mức; mức giữ ổn định vài giây thì tự ghi lên bản đồ. Không lưu hình. Camera phải đứng yên. Mới kiểm bằng file video làm camera giả, **chưa kiểm với webcam hay điện thoại thật**.
 
 ## Cách tính
-- Nhận diện và gắn ID: YOLO26n (COCO, chưa train thêm) + ByteTrack.
+- Nhận diện và gắn ID: YOLO26n + ByteTrack. Có file `yolo26n-vn.pt` (train thêm ảnh xe Việt Nam, không kèm trong repo) thì app dùng nó, không thì dùng model gốc COCO. Chọn model khác: đặt biến môi trường `DEM_XE_MODEL`. Image Docker chỉ có model gốc.
 - Đếm: mỗi ID một lần khi cắt vạch; loại xe lấy theo nhãn xuất hiện nhiều nhất của ID đó.
 - Mức giao thông, mỗi đoạn 5 giây: ít xe trong khung → vắng; đủ đông và tốc độ trung vị thấp → kẹt; còn lại → đông. Tốc độ tính bằng bề rộng xe/giây. Hai ngưỡng chỉnh được trên web (mặc định: dưới 8 xe là vắng; tốc độ dưới 0,5 là kẹt).
 - Vùng đo (tuỳ chọn): bấm từ 3 điểm lên ảnh xem trước để chỉ tính mức giao thông trong đường bao các điểm đó, ví dụ một chiều đường. Số xe qua vạch không đổi theo vùng.
 
 ## Thử trên video kẹt
-Ngưỡng mặc định, mỗi video một đoạn ngắn:
+Model gốc `yolo26n.pt`, ngưỡng mặc định, mỗi video một đoạn ngắn:
 
 | Video (Wikimedia Commons) | Kết quả | Số xe TB, tốc độ (mỗi đoạn 5 giây) |
 |---|---|---|
@@ -91,10 +91,25 @@ Máy cũng đếm 0 xe máy, 0 xe buýt như đếm tay. -6,7% là lệch ròng 
 
 Chiều xuống khớp tổng (19/19) nhưng lệch theo loại, nên tổng khớp chưa có nghĩa là đúng từng xe. Mẫu nhỏ, không có xe máy và xe buýt: số này không đại diện cho đường Việt Nam.
 
-Chạy lại: `.venv/Scripts/python.exe src/evaluate.py --xuong 16 0 0 3 --len 10 0 0 1` (cần `runs/a40-bytetrack.json`).
+Số trên đo bằng model gốc (chạy `track.py` với `DEM_XE_MODEL=yolo26n.pt`). Chạy lại: `.venv/Scripts/python.exe src/evaluate.py --xuong 16 0 0 3 --len 10 0 0 1` (cần `runs/a40-bytetrack.json`).
+
+## Model train thêm xe Việt Nam
+Train 33 lượt trên Kaggle. Tập test: 600 ảnh từ 4 camera TP.HCM không dùng để train (conf 0.25, IoU 0.5; một số ảnh thiếu nhãn).
+
+| Lớp | Xe thật | Recall gốc → train | Precision gốc → train |
+|---|---|---|---|
+| Xe máy | 1728 | 2,5% → 78,0% | 58,7% → 86,2% |
+| Ô tô | 434 | 63,4% → 71,4% | 62,9% → 73,6% |
+| Xe buýt | 82 | 51,2% → 68,3% | 28,6% → 39,2% |
+| Xe tải | 433 | 27,3% → 69,3% | 72,8% → 79,8% |
+| Tất cả | 2677 | 17,9% → 75,2% | 58,3% → 80,4% |
+
+Đổi lại, trên các video nhìn gần ngoài Việt Nam (Cairo, Praha, A40) model này bắt được ít ô tô hơn model gốc. Video kiểu đó nên chạy với `DEM_XE_MODEL=yolo26n.pt`.
 
 ## Đo độ đúng của mức kẹt
 Kết quả sơ bộ với model gốc `yolo26n.pt`: đúng 10/17 đoạn (59%), 7 đoạn đông bị báo "vắng". Mẫu nhỏ và lệch (17 đoạn, 6 video, 15 đoạn "đông", 2 "kẹt", không có "vắng"): luôn đoán "đông" cũng đúng 15/17, nên số này chưa chứng minh được app phân mức tốt.
+
+Cùng 17 đoạn, model train thêm đúng 7/17 (41%), thấp hơn model gốc: sai cả 10 đoạn đều do báo "vắng". Ngưỡng 8 xe chưa được chỉnh lại cho model này, vì chưa có đoạn "vắng" nào để biết hạ ngưỡng có làm sai đường thoáng không.
 
 ```
 .venv/Scripts/python.exe src/level_eval.py cat     # cắt video trong videos/ thành đoạn 10 giây

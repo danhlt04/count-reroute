@@ -2,7 +2,7 @@
 
 python src/level_eval.py cat      cắt video trong videos/ thành đoạn 10 giây
 python src/level_eval.py cham     bạn xem từng đoạn và chấm (1 vắng, 2 đông, 3 kẹt, 0 bỏ, q nghỉ)
-python src/level_eval.py diem     so với app; thêm --weights yolo26n-vn.pt để thử model khác
+python src/level_eval.py diem     so với app; thêm --weights yolo26n.pt để thử model khác
 
 Video và nhãn nằm trong videos/nhan/ (không lên git).
 """
@@ -18,7 +18,7 @@ from pathlib import Path
 import cv2
 
 from level import analyze, overall
-from track import ROOT, run
+from track import MODEL, ROOT, run
 
 LEVELS = ["vắng", "đông", "kẹt"]
 SKIP = "bỏ"
@@ -217,7 +217,7 @@ def main(argv=None):
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("lenh", choices=["cat", "cham", "diem"])
     p.add_argument("videos", type=Path, nargs="*", help="chỉ dùng cho 'cat'; bỏ trống = mọi video trong videos/")
-    p.add_argument("--weights", default="yolo26n.pt")
+    p.add_argument("--weights", default=MODEL)
     a = p.parse_args(argv)
 
     if a.lenh == "cat":

@@ -7,7 +7,7 @@ from collections import deque
 import cv2
 
 from level import analyze
-from track import ROOT, TRACKERS, vehicle_ids
+from track import ROOT, TRACKERS, vehicle_ids, MODEL
 
 IDLE = 15.0  # giây không ai lấy hình (đóng tab, đổi trang) thì tự nhả camera
 
@@ -134,7 +134,7 @@ class Detector:
         from ultralytics import YOLO, settings
 
         settings.update({"sync": False})  # không gửi thống kê sử dụng
-        self.model = YOLO(str(ROOT / "yolo26n.pt"))
+        self.model = YOLO(str(ROOT / MODEL))
 
     def __call__(self, frame):
         """Trả về (hình đã vẽ khung, [[id, loại, x, y, rộng], ...])."""

@@ -14,7 +14,7 @@ from level import analyze, inside, outline, overall
 from live_view import show as show_live, stop as stop_live
 from route_view import show as show_route
 from ui import board, reason, summary
-from track import ROOT, run
+from track import MODEL, ROOT, run
 
 RUNS = ROOT / "runs"
 UPLOADS = ROOT / "videos" / "uploads"
@@ -42,7 +42,8 @@ if upload and st.sidebar.button("Xử lý video", type="primary"):
     # Thêm mã theo nội dung để hai video trùng tên không ghi đè kết quả của nhau.
     content = upload.getvalue()
     source = UPLOADS / f"{Path(name).stem}-{hashlib.sha1(content).hexdigest()[:8]}{Path(name).suffix}"
-    out = RUNS / f"{source.stem}-bytetrack.mp4"
+    # Tên có model để đổi model thì không mở nhầm kết quả cũ.
+    out = RUNS / f"{source.stem}-bytetrack-{Path(MODEL).stem}.mp4"
     # File JSON chỉ được ghi khi xử lý xong, nên có nó nghĩa là video này đã có kết quả đầy đủ.
     if out.with_suffix(".json").is_file() and out.is_file():
         st.sidebar.info("Video này đã xử lý rồi, đang mở kết quả cũ.")

@@ -17,6 +17,8 @@ VEHICLE_NAMES = {"car", "motorcycle", "bus", "truck"}
 def vehicle_ids(model):
     """Số lớp xe của model, tra theo tên (model COCO và model tự train đánh số khác nhau)."""
     return [i for i, name in model.names.items() if name in VEHICLE_NAMES]
+# Có model train thêm ảnh xe Việt Nam thì dùng (file không nằm trong git); DEM_XE_MODEL để chọn file khác.
+MODEL = os.environ.get("DEM_XE_MODEL") or ("yolo26n-vn.pt" if (ROOT / "yolo26n-vn.pt").is_file() else "yolo26n.pt")
 TRACKERS = {"moi": "ultralytics-tracker.yaml", "bytetrack": "bytetrack.yaml"}
 
 
@@ -40,7 +42,7 @@ def summarize(frames_ids, short=10):
     }
 
 
-def run(video, tracker, out, weights="yolo26n.pt", conf=0.1, progress=None):
+def run(video, tracker, out, weights=MODEL, conf=0.1, progress=None):
     """progress: hàm nhận tỉ lệ 0..1 để hiện thanh tiến trình."""
     import cv2
     from ultralytics import YOLO, settings
