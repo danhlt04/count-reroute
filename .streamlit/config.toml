@@ -1,0 +1,18 @@
+[server]
+headless = true
+address = "localhost"
+# .venv nằm trong project: theo dõi file làm model chậm đi nhiều lần.
+fileWatcherType = "none"
+
+[browser]
+gatherUsageStats = false
+
+# Giao diện: nền trắng, xanh biển báo giao thông, font đủ dấu tiếng Việt.
+[theme]
+base = "light"
+primaryColor = "#0b57a4"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#eef1f4"
+textColor = "#16202a"
+baseRadius = "4px"
+font = "'Be Vietnam Pro':https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap"

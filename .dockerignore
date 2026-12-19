@@ -1,0 +1,7 @@
+# Loại hết, chỉ cho vào image đúng những file cần để chạy.
+# Nhờ vậy video, dataset, database, .env, ghi chú, git không bao giờ lọt vào.
+**
+!requirements.txt
+!LICENSE
+!.streamlit/config.toml
+!src/*.py

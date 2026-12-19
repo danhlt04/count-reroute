@@ -1,0 +1,2 @@
+# Chỉ cần để kiểm trên trình duyệt (tests/e2e.py), dùng Edge có sẵn trên máy.
+playwright==1.66.0

@@ -1,0 +1,46 @@
+name: test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.14"
+      - run: sudo apt-get update && sudo apt-get install -y libgl1 libglib2.0-0 libsm6 libxext6
+      - run: pip install torch==2.14.1 torchvision==0.29.1 --index-url https://download.pytorch.org/whl/cpu
+      - run: pip install -r requirements.txt
+      - run: python -m unittest discover -s tests
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: docker compose up -d --build
+      - name: Web và API trả lời
+        run: |
+          for url in http://127.0.0.1:8501/_stcore/health http://127.0.0.1:8000/cameras; do
+            curl -fsS --retry 30 --retry-delay 2 --retry-all-errors "$url"
+          done
+      - name: Model và bản đồ dùng được, không có file thừa trong image
+        run: |
+          docker compose exec -T web python -c "
+          import numpy, sys; sys.path.insert(0, 'src')
+          from track import ROOT
+          from get_map import MAP_FILE
+          from ultralytics import YOLO
+          assert MAP_FILE.is_file()
+          YOLO(str(ROOT / 'yolo26n.pt'))(numpy.zeros((64, 64, 3), dtype='uint8'))
+          for name in ['.git', '.env', 'datasets', 'tests', 'PROGRESS.md', 'kaggle']:
+              assert not (ROOT / name).exists(), name
+          "
+      - if: failure()
+        run: docker compose logs

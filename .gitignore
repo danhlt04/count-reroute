@@ -1,0 +1,54 @@
+.env
+__pycache__/
+.venv/
+node_modules/
+build/
+dist/
+*.log
+.pytest_cache/
+
+# video, dataset, trọng số model
+videos/
+datasets/
+runs/
+*.mp4
+*.avi
+*.mov
+*.pt
+*.onnx
+
+# ban do OpenStreetMap, tai lai bang src/get_map.py
+maps/
+
+# tam
+.tmp/
+.ultralytics/
+
+# --- git an toan (2026-12-17) ---
+.env
+.env.*
+!.env.example
+data/
+*.key
+*.pem
+*secret*
+*credential*
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.pyc
+.cache/
+.tmp/
+.pkgs/
+.backup-*/
+*.zip
+*.gguf
+*.pt
+*.log
+
+# ghi chu noi bo, khong dua len GitHub
+AGENTS.md
+PROGRESS.md
+LESSONS.md
+HUONG_DAN.md

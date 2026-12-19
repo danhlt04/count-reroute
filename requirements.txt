@@ -1,0 +1,14 @@
+# Cài torch trước (GPU hoặc CPU), xem README.
+ultralytics==8.4.244
+lap==0.5.14
+opencv-python==5.1.0.95
+streamlit==1.68.0
+streamlit-folium==0.28.1
+streamlit-image-coordinates==0.4.1
+folium==1.0.0
+osmnx==2.2.0
+networkx==3.7
+fastapi==0.168.2
+uvicorn==0.58.0
+python-multipart==0.0.36
+httpx2==2.18.1
